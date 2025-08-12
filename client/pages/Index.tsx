@@ -365,35 +365,15 @@ export default function Index() {
               >
                 <div className="aspect-[9/16] w-full max-w-[400px] mx-auto">
                   <blockquote
-                    className="tiktok-embed w-full h-full"
+                    className="tiktok-embed"
                     cite={video.cite}
                     data-video-id={video.videoId}
-                    data-embed-from="oembed"
-                    data-embed-type="video"
-                    data-unique-id="nut.cravings"
-                    data-disable-related="true"
-                    data-disable-suggestions="true"
-                    data-autoplay="false"
-                    data-loop="false"
-                    data-muted="true"
                     style={{
-                      maxWidth: "100%",
-                      minWidth: "300px",
-                      height: "100%",
-                      margin: "0",
-                      borderRadius: "12px",
-                      display: "block",
+                      maxWidth: "605px",
+                      minWidth: "325px",
                     }}
                   >
-                    <section>
-                      <a
-                        target="_blank"
-                        title="@nut.cravings"
-                        href={`https://www.tiktok.com/@nut.cravings?refer=embed`}
-                      >
-                        @nut.cravings
-                      </a>
-                    </section>
+                    <section> </section>
                   </blockquote>
                 </div>
               </div>
