@@ -64,6 +64,9 @@ export default function EnhancedTikTokCard({
       if (videoTimeoutRef.current) {
         clearTimeout(videoTimeoutRef.current);
       }
+      if (noticeTimeoutRef.current) {
+        clearTimeout(noticeTimeoutRef.current);
+      }
     };
   }, []);
 
