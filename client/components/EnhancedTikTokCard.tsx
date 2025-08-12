@@ -24,15 +24,15 @@ export default function EnhancedTikTokCard({
   const togglePlay = () => {
     setHasStartedPlaying(true);
 
-    // Show return notice after 50 seconds
+    // Show return notice after 75 seconds (most TikTok videos are 15-60 seconds)
     noticeTimeoutRef.current = setTimeout(() => {
       setShowReturnNotice(true);
-    }, 50000);
+    }, 75000);
 
-    // Auto-return to thumbnail after typical TikTok video duration
+    // Auto-return to thumbnail after extended time to ensure full playback
     videoTimeoutRef.current = setTimeout(() => {
       returnToThumbnail();
-    }, 60000); // 60 seconds
+    }, 90000); // 90 seconds - generous time for any TikTok video
   };
 
   const returnToThumbnail = () => {
