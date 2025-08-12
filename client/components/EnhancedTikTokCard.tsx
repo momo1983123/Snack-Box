@@ -126,7 +126,8 @@ export default function EnhancedTikTokCard({
           <>
             {/* TikTok Embed Iframe */}
             <iframe
-              src={`https://www.tiktok.com/embed/v2/${videoId}?lang=en-US&autoplay=1&controls=1`}
+              ref={iframeRef}
+              src={`https://www.tiktok.com/embed/v2/${videoId}?lang=en-US&autoplay=1&controls=1&loop=0&suggest=0&related=0`}
               className="absolute inset-0 w-full h-full border-0 rounded-2xl"
               allow="autoplay; encrypted-media"
               allowFullScreen
@@ -134,14 +135,28 @@ export default function EnhancedTikTokCard({
               style={{
                 background: 'black',
               }}
+              sandbox="allow-scripts allow-same-origin allow-presentation"
             />
 
-            {/* Fallback overlay in case iframe doesn't load */}
-            <div className="absolute inset-0 bg-black flex items-center justify-center opacity-0 pointer-events-none">
+            {/* Close button to return to thumbnail */}
+            <button
+              onClick={returnToThumbnail}
+              className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 hover:bg-black/80 transition-all duration-200"
+            >
+              <X className="w-5 h-5 text-white" />
+            </button>
+
+            {/* Loading indicator */}
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none opacity-0 animate-pulse">
               <div className="text-white text-center p-4">
-                <div className="w-12 h-12 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-                <p>Loading video...</p>
+                <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                <p className="text-sm">Loading...</p>
               </div>
+            </div>
+
+            {/* Video info overlay - minimal */}
+            <div className="absolute bottom-4 left-4 right-16">
+              <p className="text-white/80 text-xs">@nut.cravings • Tap ✕ to close</p>
             </div>
           </>
         )}
