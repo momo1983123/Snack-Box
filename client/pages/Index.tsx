@@ -330,11 +330,11 @@ export default function Index() {
         }}
       >
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-snack-red mb-4">
+          <div className="text-center mb-16 relative z-10">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
               Watch Snack Box on TikTok
             </h2>
-            <p className="text-lg text-snack-dark-blue/70 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
               See our snack boxes in action and get inspired for your next order
             </p>
           </div>
