@@ -48,7 +48,12 @@ export default function EnhancedTikTokCard({
   }, [isPlaying, duration]);
 
   const togglePlay = () => {
-    setIsPlaying(!isPlaying);
+    if (!hasStartedPlaying) {
+      setHasStartedPlaying(true);
+      setIsPlaying(true);
+    } else {
+      setIsPlaying(!isPlaying);
+    }
   };
 
   const toggleMute = () => {
