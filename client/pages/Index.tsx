@@ -324,7 +324,11 @@ export default function Index() {
       <TestimonialsCarousel />
 
       {/* TikTok Videos Section */}
-      <section className="py-20 px-4 bg-gradient-to-b from-blue-100/50 to-blue-50/30">
+      <section className="py-20 px-4 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 relative overflow-hidden"
+        style={{
+          background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)'
+        }}
+      >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-snack-red mb-4">
