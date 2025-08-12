@@ -110,15 +110,14 @@ export default function EnhancedTikTokCard({
             {/* TikTok Embed Iframe */}
             <iframe
               ref={iframeRef}
-              src={`https://www.tiktok.com/embed/v2/${videoId}?lang=en-US&autoplay=1&controls=1&loop=0&suggest=0&related=0`}
+              src={`https://www.tiktok.com/embed/v2/${videoId}?lang=en-US&autoplay=1`}
               className="absolute inset-0 w-full h-full border-0 rounded-2xl"
-              allow="autoplay; encrypted-media"
+              allow="autoplay; encrypted-media; fullscreen"
               allowFullScreen
               title={`TikTok video ${videoId}`}
               style={{
                 background: 'black',
               }}
-              sandbox="allow-scripts allow-same-origin allow-presentation"
             />
 
             {/* Close button to return to thumbnail */}
