@@ -354,27 +354,7 @@ export default function Index() {
                 key={index}
                 className="card-enhanced overflow-hidden hover:scale-105 transition-all duration-300 bg-white p-4"
               >
-                <blockquote
-                  className="tiktok-embed"
-                  cite={video.cite}
-                  data-video-id={video.videoId}
-                  style={{
-                    maxWidth: "605px",
-                    minWidth: "325px",
-                    margin: "0 auto",
-                  }}
-                >
-                  <section>
-                    <a
-                      target="_blank"
-                      title="@nut.cravings"
-                      href={video.cite}
-                      rel="noopener noreferrer"
-                    >
-                      @nut.cravings
-                    </a>
-                  </section>
-                </blockquote>
+                <TikTokEmbed videoId={video.videoId} cite={video.cite} />
               </div>
             ))}
           </div>
