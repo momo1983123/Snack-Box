@@ -122,6 +122,27 @@ export default function Index() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Initialize TikTok embeds
+  useEffect(() => {
+    const initTikTok = () => {
+      if (window.tiktokEmbed) {
+        window.tiktokEmbed.lib.render();
+      }
+    };
+
+    // Try to initialize immediately if script is already loaded
+    initTikTok();
+
+    // Also try after a delay in case script loads later
+    const timer = setTimeout(initTikTok, 1000);
+    const timer2 = setTimeout(initTikTok, 3000);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(timer2);
+    };
+  }, []);
+
 
   const StarRating = ({ rating }: { rating: number }) => {
     return (
