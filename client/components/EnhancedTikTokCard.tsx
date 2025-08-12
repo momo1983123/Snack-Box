@@ -138,19 +138,21 @@ export default function EnhancedTikTokCard({
           </>
         )}
 
-        {/* Top Controls */}
-        <div className="absolute top-4 right-4 flex gap-2">
-          <button
-            onClick={toggleMute}
-            className="w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 hover:bg-black/60 transition-all duration-200"
-          >
-            {isMuted ? (
-              <VolumeX className="w-4 h-4 text-white" />
-            ) : (
-              <Volume2 className="w-4 h-4 text-white" />
-            )}
-          </button>
-        </div>
+        {/* Top Controls - Only show when playing */}
+        {hasStartedPlaying && (
+          <div className="absolute top-4 right-4 flex gap-2">
+            <button
+              onClick={toggleMute}
+              className="w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 hover:bg-black/60 transition-all duration-200"
+            >
+              {isMuted ? (
+                <VolumeX className="w-4 h-4 text-white" />
+              ) : (
+                <Volume2 className="w-4 h-4 text-white" />
+              )}
+            </button>
+          </div>
+        )}
 
         {/* Bottom Content */}
         <div className="absolute bottom-0 left-0 right-0 p-4">
