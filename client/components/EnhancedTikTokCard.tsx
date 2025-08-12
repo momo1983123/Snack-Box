@@ -8,13 +8,14 @@ interface EnhancedTikTokCardProps {
   title: string;
 }
 
-export default function EnhancedTikTokCard({ 
-  videoId, 
-  cite, 
-  thumbnailUrl, 
-  title 
+export default function EnhancedTikTokCard({
+  videoId,
+  cite,
+  thumbnailUrl,
+  title
 }: EnhancedTikTokCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration] = useState(60); // Simulated 60-second videos
