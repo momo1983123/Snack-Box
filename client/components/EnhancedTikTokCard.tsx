@@ -171,6 +171,19 @@ export default function EnhancedTikTokCard({
               </div>
             </div>
 
+            {/* Return notice */}
+            {showReturnNotice && (
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black/80 backdrop-blur-md rounded-lg p-4 border border-white/20 animate-fade-in">
+                <p className="text-white text-sm text-center mb-2">Video ending soon</p>
+                <button
+                  onClick={returnToThumbnail}
+                  className="w-full bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-xs transition-all duration-200"
+                >
+                  Return to thumbnail
+                </button>
+              </div>
+            )}
+
             {/* Video info overlay - minimal */}
             <div className="absolute bottom-4 left-4 right-16">
               <p className="text-white/80 text-xs">@nut.cravings • Tap ✕ to close</p>
