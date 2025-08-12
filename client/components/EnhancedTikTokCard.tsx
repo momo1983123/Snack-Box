@@ -136,15 +136,14 @@ export default function EnhancedTikTokCard({
               </div>
             </div>
 
-            {/* Return notice */}
+            {/* Return notice - minimal and non-intrusive */}
             {showReturnNotice && (
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black/80 backdrop-blur-md rounded-lg p-4 border border-white/20 animate-fade-in">
-                <p className="text-white text-sm text-center mb-2">Video ending soon</p>
+              <div className="absolute bottom-16 right-4 bg-black/60 backdrop-blur-md rounded-lg p-2 border border-white/20 animate-fade-in">
                 <button
                   onClick={returnToThumbnail}
-                  className="w-full bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-xs transition-all duration-200"
+                  className="bg-white/20 hover:bg-white/30 text-white px-2 py-1 rounded text-xs transition-all duration-200"
                 >
-                  Return to thumbnail
+                  Back to thumbnail
                 </button>
               </div>
             )}
