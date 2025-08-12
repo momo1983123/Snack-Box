@@ -332,18 +332,21 @@ export default function Index() {
                 key={index}
                 className="card-enhanced overflow-hidden hover:scale-105 transition-all duration-300 bg-white"
               >
-                <div className="aspect-[9/16] w-full max-w-[400px] mx-auto">
-                  <blockquote
-                    className="tiktok-embed"
-                    cite={video.cite}
-                    data-video-id={video.videoId}
+                <div className="aspect-[9/16] w-full max-w-[400px] mx-auto p-4">
+                  <iframe
+                    src={`https://www.tiktok.com/embed/v2/${video.videoId}?lang=en-US`}
+                    width="100%"
+                    height="100%"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowFullScreen
                     style={{
-                      maxWidth: "605px",
-                      minWidth: "325px",
+                      border: "none",
+                      borderRadius: "8px",
+                      minHeight: "500px",
                     }}
-                  >
-                    <section> </section>
-                  </blockquote>
+                    title={`TikTok video ${video.videoId}`}
+                  />
                 </div>
               </div>
             ))}
