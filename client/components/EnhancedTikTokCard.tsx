@@ -16,10 +16,68 @@ export default function EnhancedTikTokCard({
 }: EnhancedTikTokCardProps) {
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const videoTimeoutRef = useRef<NodeJS.Timeout>();
 
   const togglePlay = () => {
     setHasStartedPlaying(true);
+
+    // Auto-return to thumbnail after typical TikTok video duration (60 seconds)
+    // This ensures we return even if the iframe doesn't send end events
+    videoTimeoutRef.current = setTimeout(() => {
+      returnToThumbnail();
+    }, 65000); // 65 seconds to account for loading time
   };
+
+  const returnToThumbnail = () => {
+    setHasStartedPlaying(false);
+    if (videoTimeoutRef.current) {
+      clearTimeout(videoTimeoutRef.current);
+    }
+  };
+
+  // Listen for iframe events to detect video end
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      // TikTok iframe can send messages when video ends
+      if (event.origin.includes('tiktok.com')) {
+        if (event.data?.type === 'video_ended' || event.data?.ended) {
+          returnToThumbnail();
+        }
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+
+    return () => {
+      window.removeEventListener('message', handleMessage);
+      if (videoTimeoutRef.current) {
+        clearTimeout(videoTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  // Additional detection: if user clicks outside the video area, return to thumbnail
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (hasStartedPlaying && iframeRef.current && !iframeRef.current.contains(event.target as Node)) {
+        // Small delay to avoid accidental clicks
+        setTimeout(() => {
+          if (hasStartedPlaying) {
+            returnToThumbnail();
+          }
+        }, 1000);
+      }
+    };
+
+    if (hasStartedPlaying) {
+      document.addEventListener('click', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [hasStartedPlaying]);
 
   return (
     <div 
