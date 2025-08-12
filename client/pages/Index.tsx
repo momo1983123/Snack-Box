@@ -336,6 +336,14 @@ export default function Index() {
                     className="tiktok-embed w-full h-full"
                     cite={video.cite}
                     data-video-id={video.videoId}
+                    data-embed-from="oembed"
+                    data-embed-type="video"
+                    data-unique-id="nut.cravings"
+                    data-disable-related="true"
+                    data-disable-suggestions="true"
+                    data-autoplay="false"
+                    data-loop="false"
+                    data-muted="true"
                     style={{
                       maxWidth: "100%",
                       minWidth: "300px",
@@ -345,7 +353,15 @@ export default function Index() {
                       display: "block",
                     }}
                   >
-                    <section></section>
+                    <section>
+                      <a
+                        target="_blank"
+                        title="@nut.cravings"
+                        href={`https://www.tiktok.com/@nut.cravings?refer=embed`}
+                      >
+                        @nut.cravings
+                      </a>
+                    </section>
                   </blockquote>
                 </div>
               </div>
