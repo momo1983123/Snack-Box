@@ -85,19 +85,19 @@ const tiktokVideos = [
   {
     cite: "https://www.tiktok.com/@nut.cravings/video/7522097145223187725",
     videoId: "7522097145223187725",
-    thumbnailUrl: "https://images.unsplash.com/photo-1599599810694-57a2ca389602?w=400&h=600&fit=crop&crop=center",
+    thumbnailUrl: "https://cdn.builder.io/api/v1/image/assets%2F2a4ccbf52787410695b14bc7915942ad%2F01df94caec3b475eb90195912ce18150?format=webp&width=800",
     title: "Unboxing the ultimate snack collection! 🍿✨ Perfect for movie nights and sharing with friends.",
   },
   {
     cite: "https://www.tiktok.com/@nut.cravings/video/7521731881373682958",
     videoId: "7521731881373682958",
-    thumbnailUrl: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=600&fit=crop&crop=center",
+    thumbnailUrl: "https://cdn.builder.io/api/v1/image/assets%2F2a4ccbf52787410695b14bc7915942ad%2F5b6f01b20a9c45ee9e186e38e0429b04?format=webp&width=800",
     title: "These snack boxes are a game changer! 🎮 Every bite is pure happiness and flavor explosion.",
   },
   {
     cite: "https://www.tiktok.com/@nut.cravings/video/7517286609797025054",
     videoId: "7517286609797025054",
-    thumbnailUrl: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=400&h=600&fit=crop&crop=center",
+    thumbnailUrl: "https://cdn.builder.io/api/v1/image/assets%2F2a4ccbf52787410695b14bc7915942ad%2Fe42505037564466d8d5406ffc985bee0?format=webp&width=800",
     title: "Rating different snacks from our latest box! 🌟 Some surprising favorites and new discoveries.",
   },
 ];
