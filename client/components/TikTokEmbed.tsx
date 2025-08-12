@@ -37,7 +37,6 @@ export default function TikTokEmbed({ videoId, cite }: TikTokEmbedProps) {
     setTimeout(initEmbed, 100);
     setTimeout(initEmbed, 500);
     setTimeout(initEmbed, 1000);
-
   }, [videoId, cite]);
 
   return <div ref={embedRef} className="w-full" />;
