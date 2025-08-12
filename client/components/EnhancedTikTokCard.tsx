@@ -14,59 +14,12 @@ export default function EnhancedTikTokCard({
   thumbnailUrl,
   title
 }: EnhancedTikTokCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration] = useState(60); // Simulated 60-second videos
   const [isHovered, setIsHovered] = useState(false);
-  const progressInterval = useRef<NodeJS.Timeout>();
-
-  // Simulate video playback progress
-  useEffect(() => {
-    if (isPlaying) {
-      progressInterval.current = setInterval(() => {
-        setCurrentTime(prev => {
-          if (prev >= duration) {
-            setIsPlaying(false);
-            return 0;
-          }
-          return prev + 0.1;
-        });
-      }, 100);
-    } else {
-      if (progressInterval.current) {
-        clearInterval(progressInterval.current);
-      }
-    }
-
-    return () => {
-      if (progressInterval.current) {
-        clearInterval(progressInterval.current);
-      }
-    };
-  }, [isPlaying, duration]);
 
   const togglePlay = () => {
-    if (!hasStartedPlaying) {
-      setHasStartedPlaying(true);
-      setIsPlaying(true);
-    } else {
-      setIsPlaying(!isPlaying);
-    }
+    setHasStartedPlaying(true);
   };
-
-  const toggleMute = () => {
-    setIsMuted(!isMuted);
-  };
-
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  const progressPercentage = (currentTime / duration) * 100;
 
   return (
     <div 
