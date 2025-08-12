@@ -111,29 +111,26 @@ export default function EnhancedTikTokCard({
             </div>
           </>
         ) : (
-          /* Video Playing View */
+          /* Video Playing View - Replace with actual TikTok embed */
           <>
-            {/* Video Thumbnail (still using thumbnail for demo) */}
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${thumbnailUrl})` }}
+            {/* TikTok Embed Iframe */}
+            <iframe
+              src={`https://www.tiktok.com/embed/v2/${videoId}?lang=en-US&autoplay=1&controls=1`}
+              className="absolute inset-0 w-full h-full border-0 rounded-2xl"
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+              title={`TikTok video ${videoId}`}
+              style={{
+                background: 'black',
+              }}
             />
 
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
-
-            {/* Controls Overlay */}
-            <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-              <button
-                onClick={togglePlay}
-                className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-200"
-              >
-                {isPlaying ? (
-                  <Pause className="w-6 h-6 text-white" />
-                ) : (
-                  <Play className="w-6 h-6 text-white ml-1" />
-                )}
-              </button>
+            {/* Fallback overlay in case iframe doesn't load */}
+            <div className="absolute inset-0 bg-black flex items-center justify-center opacity-0 pointer-events-none">
+              <div className="text-white text-center p-4">
+                <div className="w-12 h-12 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                <p>Loading video...</p>
+              </div>
             </div>
           </>
         )}
