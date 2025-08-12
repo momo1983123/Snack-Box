@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Play } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Play, X } from "lucide-react";
 
 interface EnhancedTikTokCardProps {
   videoId: string;
