@@ -162,19 +162,21 @@ export default function EnhancedTikTokCard({
             <p className="text-white/80 text-xs line-clamp-2">{title}</p>
           </div>
 
-          {/* Progress Bar */}
-          <div className="mb-3">
-            <div className="flex items-center justify-between text-xs text-white/70 mb-1">
-              <span>{formatTime(currentTime)}</span>
-              <span>{formatTime(duration)}</span>
+          {/* Progress Bar - Only show when playing */}
+          {hasStartedPlaying && (
+            <div className="mb-3">
+              <div className="flex items-center justify-between text-xs text-white/70 mb-1">
+                <span>{formatTime(currentTime)}</span>
+                <span>{formatTime(duration)}</span>
+              </div>
+              <div className="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-pink-500 to-red-500 rounded-full transition-all duration-100 ease-linear"
+                  style={{ width: `${progressPercentage}%` }}
+                />
+              </div>
             </div>
-            <div className="w-full h-1 bg-white/20 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-gradient-to-r from-pink-500 to-red-500 rounded-full transition-all duration-100 ease-linear"
-                style={{ width: `${progressPercentage}%` }}
-              />
-            </div>
-          </div>
+          )}
 
           {/* Action Button */}
           <a
