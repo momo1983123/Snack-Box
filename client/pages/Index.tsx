@@ -122,37 +122,6 @@ export default function Index() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // TikTok embed initialization
-  useEffect(() => {
-    const initializeTikTokEmbeds = () => {
-      // Clear any existing TikTok embeds to prevent duplicates
-      const existingEmbeds = document.querySelectorAll('iframe[src*="tiktok"]');
-      existingEmbeds.forEach(embed => {
-        const parent = embed.parentElement;
-        if (parent && parent.classList.contains('tiktok-embed')) {
-          parent.innerHTML = '<section></section>';
-        }
-      });
-
-      // Reinitialize TikTok embeds
-      if (window.tiktokEmbed) {
-        window.tiktokEmbed.lib.render();
-      }
-    };
-
-    // Wait for TikTok script to load
-    const checkTikTokScript = setInterval(() => {
-      if (window.tiktokEmbed) {
-        initializeTikTokEmbeds();
-        clearInterval(checkTikTokScript);
-      }
-    }, 100);
-
-    // Cleanup interval on unmount
-    return () => {
-      clearInterval(checkTikTokScript);
-    };
-  }, []);
 
   const StarRating = ({ rating }: { rating: number }) => {
     return (
