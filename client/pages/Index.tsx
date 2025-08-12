@@ -129,16 +129,6 @@ export default function Index() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    // Simple TikTok initialization
-    const timer = setTimeout(() => {
-      if (window.tiktokEmbed) {
-        window.tiktokEmbed.lib.render();
-      }
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
 
 
