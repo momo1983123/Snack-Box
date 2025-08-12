@@ -12,6 +12,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import TestimonialsCarousel from "../components/TestimonialsCarousel";
+import EnhancedTikTokCard from "../components/EnhancedTikTokCard";
 
 const products = [
   {
