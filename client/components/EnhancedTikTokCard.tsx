@@ -98,7 +98,11 @@ export default function EnhancedTikTokCard({
       />
       
       {/* Content Layer */}
-      <div className="relative aspect-[9/16] bg-black/20 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20">
+      <div className="relative aspect-[9/16] bg-black/20 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20"
+        style={{
+          isolation: 'isolate', // Prevent iframe from affecting surrounding elements
+        }}
+      >
         {!hasStartedPlaying ? (
           /* Thumbnail View */
           <>
