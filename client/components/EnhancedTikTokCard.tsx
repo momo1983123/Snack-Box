@@ -16,23 +16,33 @@ export default function EnhancedTikTokCard({
 }: EnhancedTikTokCardProps) {
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [showReturnNotice, setShowReturnNotice] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const videoTimeoutRef = useRef<NodeJS.Timeout>();
+  const noticeTimeoutRef = useRef<NodeJS.Timeout>();
 
   const togglePlay = () => {
     setHasStartedPlaying(true);
 
-    // Auto-return to thumbnail after typical TikTok video duration (60 seconds)
-    // This ensures we return even if the iframe doesn't send end events
+    // Show return notice after 50 seconds
+    noticeTimeoutRef.current = setTimeout(() => {
+      setShowReturnNotice(true);
+    }, 50000);
+
+    // Auto-return to thumbnail after typical TikTok video duration
     videoTimeoutRef.current = setTimeout(() => {
       returnToThumbnail();
-    }, 65000); // 65 seconds to account for loading time
+    }, 60000); // 60 seconds
   };
 
   const returnToThumbnail = () => {
     setHasStartedPlaying(false);
+    setShowReturnNotice(false);
     if (videoTimeoutRef.current) {
       clearTimeout(videoTimeoutRef.current);
+    }
+    if (noticeTimeoutRef.current) {
+      clearTimeout(noticeTimeoutRef.current);
     }
   };
 
