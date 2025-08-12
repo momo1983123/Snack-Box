@@ -12,6 +12,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import TestimonialsCarousel from "../components/TestimonialsCarousel";
+import EnhancedTikTokCard from "../components/EnhancedTikTokCard";
 
 const products = [
   {
@@ -84,14 +85,26 @@ const tiktokVideos = [
   {
     cite: "https://www.tiktok.com/@nut.cravings/video/7522097145223187725",
     videoId: "7522097145223187725",
+    thumbnailUrl:
+      "https://cdn.builder.io/api/v1/image/assets%2F2a4ccbf52787410695b14bc7915942ad%2F01df94caec3b475eb90195912ce18150?format=webp&width=800",
+    title:
+      "Unboxing the ultimate snack collection! 🍿✨ Perfect for movie nights and sharing with friends.",
   },
   {
     cite: "https://www.tiktok.com/@nut.cravings/video/7521731881373682958",
     videoId: "7521731881373682958",
+    thumbnailUrl:
+      "https://cdn.builder.io/api/v1/image/assets%2F2a4ccbf52787410695b14bc7915942ad%2F5b6f01b20a9c45ee9e186e38e0429b04?format=webp&width=800",
+    title:
+      "These snack boxes are a game changer! 🎮 Every bite is pure happiness and flavor explosion.",
   },
   {
     cite: "https://www.tiktok.com/@nut.cravings/video/7517286609797025054",
     videoId: "7517286609797025054",
+    thumbnailUrl:
+      "https://cdn.builder.io/api/v1/image/assets%2F2a4ccbf52787410695b14bc7915942ad%2Fe42505037564466d8d5406ffc985bee0?format=webp&width=800",
+    title:
+      "Rating different snacks from our latest box! 🌟 Some surprising favorites and new discoveries.",
   },
 ];
 
@@ -314,41 +327,39 @@ export default function Index() {
       <TestimonialsCarousel />
 
       {/* TikTok Videos Section */}
-      <section className="py-20 px-4 bg-gradient-to-b from-blue-100/50 to-blue-50/30">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-snack-red mb-4">
+      <section
+        className="py-20 px-4 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 relative overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
+        }}
+      >
+        {/* Decorative elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl"></div>
+          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-16 relative z-10">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
               Watch Snack Box on TikTok
             </h2>
-            <p className="text-lg text-snack-dark-blue/70 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
               See our snack boxes in action and get inspired for your next order
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {tiktokVideos.map((video, index) => (
-              <div
+              <EnhancedTikTokCard
                 key={index}
-                className="card-enhanced overflow-hidden hover:scale-105 transition-all duration-300 bg-white"
-              >
-                <div className="aspect-[9/16] w-full max-w-[400px] mx-auto">
-                  <blockquote
-                    className="tiktok-embed w-full h-full"
-                    cite={video.cite}
-                    data-video-id={video.videoId}
-                    style={{
-                      maxWidth: "100%",
-                      minWidth: "300px",
-                      height: "100%",
-                      margin: "0",
-                      borderRadius: "12px",
-                      display: "block",
-                    }}
-                  >
-                    <section></section>
-                  </blockquote>
-                </div>
-              </div>
+                videoId={video.videoId}
+                cite={video.cite}
+                thumbnailUrl={video.thumbnailUrl}
+                title={video.title}
+              />
             ))}
           </div>
         </div>
