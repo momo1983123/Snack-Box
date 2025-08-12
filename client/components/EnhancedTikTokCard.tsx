@@ -88,28 +88,55 @@ export default function EnhancedTikTokCard({
       
       {/* Content Layer */}
       <div className="relative aspect-[9/16] bg-black/20 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20">
-        {/* Video Thumbnail */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${thumbnailUrl})` }}
-        />
-        
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
-        
-        {/* Controls Overlay */}
-        <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-          <button
-            onClick={togglePlay}
-            className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-200"
-          >
-            {isPlaying ? (
-              <Pause className="w-6 h-6 text-white" />
-            ) : (
-              <Play className="w-6 h-6 text-white ml-1" />
-            )}
-          </button>
-        </div>
+        {!hasStartedPlaying ? (
+          /* Thumbnail View */
+          <>
+            {/* Video Thumbnail */}
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${thumbnailUrl})` }}
+            />
+
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+
+            {/* Large Play Button */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <button
+                onClick={togglePlay}
+                className="w-20 h-20 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white hover:bg-white hover:scale-110 transition-all duration-300 shadow-2xl"
+              >
+                <Play className="w-8 h-8 text-gray-800 ml-1" />
+              </button>
+            </div>
+          </>
+        ) : (
+          /* Video Playing View */
+          <>
+            {/* Video Thumbnail (still using thumbnail for demo) */}
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${thumbnailUrl})` }}
+            />
+
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
+
+            {/* Controls Overlay */}
+            <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
+              <button
+                onClick={togglePlay}
+                className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-200"
+              >
+                {isPlaying ? (
+                  <Pause className="w-6 h-6 text-white" />
+                ) : (
+                  <Play className="w-6 h-6 text-white ml-1" />
+                )}
+              </button>
+            </div>
+          </>
+        )}
 
         {/* Top Controls */}
         <div className="absolute top-4 right-4 flex gap-2">
